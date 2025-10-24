@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0e13;
+  --foreground: #ededed;
 }
+
+
+@font-face {
+  font-family: 'InterGF';
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'InterGF';
+  src: url('/fonts/InterVariable-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* ::selection {
+  background: #c92a2a;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: #c92a2a;
+  color: #ffffff;
+} */
+
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-border-primary: #f1f4f31a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #0b0e13;
     --foreground: #ededed;
   }
 }
 
+html,
 body {
-  background: var(--background);
+  font-family: 'InterGF', sans-serif;
+  font-feature-settings: "cv11" 0;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-size: 14px;
+}
+
+
+@layer components {
+  .link-underline {
+    @apply 
+          relative z-1
+          cursor-pointer
+          leading-14
+          before:w-0 hover:before:w-full 
+          before:content-[''] 
+          before:h-[2px] 
+          before:bg-[linear-gradient(248.86deg,_rgb(182,80,158)_10.51%,_rgb(46,186,198)_93.41%)] 
+          before:-bottom-[1.5px]
+          before:absolute 
+          before:z-10
+          before:transition-all before:duration-300 before:ease-in-out
+  }
+}
+
+
+
+.wallet-adapter-dropdown .wallet-adapter-button {
+  @apply !cursor-pointer !font-bold !outline !outline-[#2ebac6]/1 hover:!outline-[#2ebac6] !text-[11px] !text-[#2ebac6] !bg-[#2ebac6]/15 !h-10 !px-2  !flex !justify-center !items-center !rounded-full;
+  font-family: 'InterGF', sans-serif;
+  font-feature-settings: "cv11" 0;
+}
+
+.wallet-adapter-modal-wrapper{
+  @apply !bg-[#0b0e13];
+}
+
+.wallet-adapter-button-start-icon img{
+  @apply !rounded-full;
+}
+.wallet-adapter-button-start-icon{
+  @apply !mr-2;
+}
+
+.wallet-adapter-modal{
+  @apply !m-0 !h-full !backdrop-blur-[2px] !bg-transparent;
 }
