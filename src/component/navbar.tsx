@@ -6,11 +6,10 @@ import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 export default function Navbar() {
 
     const { publicKey, signMessage, disconnect, wallets } = useWallet();
-    console.log(wallets[0].adapter.icon)
+    console.log(wallets[0]?.adapter?.icon)
 
     async function handleDisconnect() {
         await disconnect()
-        document.cookie = "token=; path=/; max-age=0";
     }
 
     return (

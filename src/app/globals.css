@@ -40,6 +40,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-border-primary: #f1f4f31a;
+  --color-text-primary :  #c7f284; 
 }
 
 @media (prefers-color-scheme: dark) {
@@ -56,6 +57,10 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-size: 14px;
+}
+
+.container-main{
+  @apply md:mx-[7%] mx-2;
 }
 
 
@@ -97,4 +102,77 @@ body {
 
 .wallet-adapter-modal{
   @apply !m-0 !h-full !backdrop-blur-[2px] !bg-transparent;
+}
+
+
+.gradient {
+  --size: 500px;
+  --speed: 50s;
+  --easing: cubic-bezier(0.8, 0.2, 0.2, 0.8);
+  position: absolute;
+  top: -30%; /* Initial position of the first gradient */
+  left: -10%; /* Slightly off-center for design */
+  width: var(--size);
+  height: var(--size);
+  filter: blur(calc(var(--size) / 4));
+  background-image: linear-gradient(rgba(182,80,158 , 0.2),#9f1239); /* Different color scheme */
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: rotate var(--speed) var(--easing) infinite;
+  z-index: 0; /* Ensures the gradient remains in the background */
+}
+
+.gradient.secondary {
+  --size: 500px; /* Smaller size for the second gradient */
+  --speed: 70s; /* Slower rotation for contrast */
+  --easing: cubic-bezier(0.7, 0.3, 0.3, 0.7); /* Slightly different easing */
+  position: absolute;
+  top: 50%; /* Lower on the screen */
+  left:80%; /* Positioned towards the right */
+  z-index: 0; /* Ensures the gradient remains in the background */
+  
+  background-image: linear-gradient(#9f1239,rgba(182,80,158 , 0.2)); /* Different color scheme */
+}
+
+@media (max-width: 640px) {
+  .gradient {
+    top: -70%;
+    left: -80%; /* move to the opposite side */
+  }
+}
+
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* canvas {
+  width: auto !important;
+  /* height: auto !important; */
+/* }  */
+
+
+.text-fluid-lg {
+  font-size: clamp(1.5rem, 5vw, 5rem);
+  /* line-height: 1.5; */
+}
+
+.text-fluid-md {
+  font-size: clamp(1rem, 3.5vw, 2.5rem);
+  /* line-height: 1.2; */
+}
+
+.text-fluid-heading {
+  font-size: clamp(20px, 2.5vw, 24px);
+  line-height: 1.1;
+}
+
+.text-fluid-sm {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  line-height: 1.1;
 }
