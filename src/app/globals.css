@@ -40,12 +40,13 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-border-primary: #f1f4f31a;
-  --color-text-primary :  #c7f284; 
+  --color-text-primary :  #ff547f; 
+  --color-text-secondary: #90A1B9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b0e13;
+    --background:  #000000;
     --foreground: #ededed;
   }
 }
@@ -73,7 +74,7 @@ body {
           before:w-0 hover:before:w-full 
           before:content-[''] 
           before:h-[2px] 
-          before:bg-[linear-gradient(248.86deg,_rgb(182,80,158)_10.51%,_rgb(46,186,198)_93.41%)] 
+          before:bg-[linear-gradient(248.86deg,_rgb(137,0,48)_10.51%,_rgb(246,0,93)_93.41%)] 
           before:-bottom-[1.5px]
           before:absolute 
           before:z-10
@@ -175,4 +176,16 @@ body {
 .text-fluid-sm {
   font-size: clamp(0.9rem, 2.5vw, 1.2rem);
   line-height: 1.1;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
 }

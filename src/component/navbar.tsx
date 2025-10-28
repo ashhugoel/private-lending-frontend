@@ -6,7 +6,6 @@ import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 export default function Navbar() {
 
     const { publicKey, signMessage, disconnect, wallets } = useWallet();
-    console.log(wallets[0]?.adapter?.icon)
 
     async function handleDisconnect() {
         await disconnect()
@@ -15,7 +14,11 @@ export default function Navbar() {
     return (
         <>
             <div className="flex border-b-1 gap-4 border-border-primary px-2.5 font-semibold justify-between items-center h-[50px]">
-                <div className=" gap-4 sm:flex hidden">
+            <img src="/logo-gradeint.png" className="sm:hidden h-12 w-auto" alt="" />
+               
+                <div className=" gap-4 sm:flex items-center hidden">
+                <img src="/logo-gradeint.png" className="h-12 w-auto" alt="" />
+                
                     <a className="link-underline">
                         <span>Lend</span>
                     </a>

@@ -1,5 +1,8 @@
 import * as Tooltip from "@radix-ui/react-tooltip";
 import DottedHeading from "@/component/dottedHeading";
+import { Icon } from '@iconify/react';
+import Link from "next/link";
+
 
 export default function Lend() {
     return (
@@ -57,21 +60,82 @@ export default function Lend() {
 
             <div className="container-main mt-6 ">
                 <div className="flex gap-2 flex-wrap">
-                    <div className="rounded-xl border border-border-primary sm:text-base text-sm flex flex-col gap-1 p-3 grow">
-                      <div>  <DottedHeading heading="Your Deposits" tooltip="Value of your deposit in usd" /> </div>
+                    <div className="rounded-xl border border-border-primary sm:text-base text-sm flex flex-col gap-1 p-5 grow">
+                        <div>  <DottedHeading heading="Your Deposits" tooltip="Value of your deposit in usd" /> </div>
                         <span className="">$0.00</span>
                     </div>
 
-                    <div className="rounded-xl border border-border-primary sm:text-base text-sm flex flex-col gap-1 p-3 grow">
-                        <div> <DottedHeading heading="Your Earnings" tooltip="Total intrest earned" css="text-text-primary"/> </div>
+                    <div className="rounded-xl border border-border-primary sm:text-base text-sm flex flex-col gap-1 p-5 grow">
+                        <div> <DottedHeading heading="Your Earnings" tooltip="Total intrest earned" css="text-text-primary" /> </div>
                         <span className="">$0.00</span>
                     </div>
 
-                    <div className="rounded-xl border border-border-primary sm:text-base text-sm flex flex-col gap-1 p-3 grow">
+                    <div className="rounded-xl border border-border-primary sm:text-base text-sm flex flex-col gap-1 p-5 grow">
                         <div> <DottedHeading heading="Projected Annual Yield" tooltip="Assuming no change in the rate for 365 days period" /> </div>
                         <span className="">$1823718273820.00</span>
                     </div>
                 </div>
+            </div>
+
+            <div className="container-main mt-6 text-[#90A1B9] ">
+                <table className="w-full table-fixed">
+                    <thead>
+                        <tr className="border-b border-border-primary ">
+                            <th className="text-[12px] py-2 px-3 font-normal text-left">Vault</th>
+                            <th className="text-[12px] py-2 px-3 font-normal text-right">APY</th>
+                            <th className="text-[12px] py-2 px-3 font-normal text-right">Deposited</th>
+                            <th className="text-[12px] py-2 px-3 font-normal text-right">Earning</th>
+                            <th className="text-[12px] py-2 px-3 font-normal text-right">TVL</th>
+                            <th className="text-[12px] py-2 px-3 font-normal text-right"></th>
+                        </tr></thead>
+
+                    <tbody>    {[1, 2, 3].map((_,index) =>
+                            <tr key={index} className="group cursor-pointer">
+                                <td className="px-3 py-5">
+                                    <div className="flex items-center gap-2">
+                                        <img className="h-7 w-7 sm:h-8 sm:w-8" height="32" width="32" alt="USD Coin" src="https://cdn.instadapp.io/icons/jupiter/tokens/usdc.png" />
+                                        <span className="text-white text-sm/5 font-semibold">USDC</span>
+                                    </div>
+                                </td>
+
+                                <td className="px-3 py-5 ">
+                                    <div className="flex justify-end items-center gap-2">
+                                        <span className="text-[#3ce3ab]  underline decoration-dashed underline-offset-4 text-sm/5 ">8.02%</span>
+                                    </div>
+                                </td>
+
+                                <td className="px-3 py-5 ">
+                                    <div className="flex flex-col items-end items-center gap-1">
+                                        <span className="text-white text-sm/5 font-semibold">0.00 USDC</span>
+                                        <span className="text-sm/5 ">$0.00</span>
+                                    </div>
+                                </td>
+
+                                <td className="px-3 py-5 ">
+                                    <div className="flex flex-col items-end items-center gap-1">
+                                        <span className="text-white text-sm/5 font-semibold">0.00 USDC</span>
+                                        <span className="text-sm/5 ">$0.00</span>
+                                    </div>
+                                </td>
+
+                                <td className="px-3 py-5 ">
+                                    <div className="flex flex-col items-end items-center gap-1">
+                                        <span className="text-white text-sm/5 font-semibold">367M USDC</span>
+                                        <span className="text-sm/5 ">$367M</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div className="flex justify-center">
+                                        <Link href="/lend/deposit" className="rounded-full border border-border-primary p-3 group-hover:border-text-primary">
+                                            <Icon icon="ph:caret-right" className="text-lg text-border-primary  group-hover:text-text-primary" />
+                                        </Link>
+                                    </div>
+                                </td>
+                            </tr>)}
+                    </tbody>
+                </table>
+
             </div>
         </>
     );

@@ -64,9 +64,9 @@ export default function LottieHero({ src, loop = true, autoplay = true, color = 
                        Launch App
                     </Link>
                     
-                    <button className='flex text-fluid-sm font-semibold gap-1 bg-white/10 hover:bg-white/20  px-3 py-3  flex justify-center items-center rounded-full cursor-pointer'>
+                    <Link href="/setting" className='flex text-fluid-sm font-semibold gap-1 bg-white/10 hover:bg-white/20  px-3 py-3  flex justify-center items-center rounded-full cursor-pointer'>
                         Read Docs
-                    </button>
+                    </Link>
                 </div>
             </div>
 
