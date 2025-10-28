@@ -2,7 +2,7 @@
 import "./globals.css";
 import Navbar from "@/component/navbar";
 import SolProvider from "@/app/solanaprovider"
-
+import Poweredby from "@/component/poweredby";
 export default function RootLayout({
   children,
 
@@ -20,6 +20,8 @@ export default function RootLayout({
           {children}
 
         </SolProvider >
+
+        <Poweredby />
       </body>
     </html>
   );

@@ -8,14 +8,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-
         <>
-
-            {/* <LendPage /> */}
-            {/* <ModalLayout> */}
-            {children}
-            {/* </ModalLayout> */}
-
+            <LendPage />
+            <ModalLayout>
+                {children}
+            </ModalLayout>
         </>
     );
 }
