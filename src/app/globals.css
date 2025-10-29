@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0e13;
+  --background: #000000;
   --foreground: #ededed;
 }
 
@@ -23,15 +23,15 @@
 }
 
 
-/* ::selection {
-  background: #c92a2a;
+::selection {
+  background: #9728ff;
   color: #ffffff;
 }
 
 ::-moz-selection {
-  background: #c92a2a;
+  background: #9728ff;
   color: #ffffff;
-} */
+}
 
 
 @theme inline {
@@ -74,7 +74,7 @@ body {
           before:w-0 hover:before:w-full 
           before:content-[''] 
           before:h-[2px] 
-          before:bg-[linear-gradient(248.86deg,_rgb(137,0,48)_10.51%,_rgb(246,0,93)_93.41%)] 
+          before:bg-[linear-gradient(248.86deg,_rgb(109,69,255)_10.51%,_rgb(246,246,246)_93.41%)] 
           before:-bottom-[1.5px]
           before:absolute 
           before:z-10
@@ -85,13 +85,13 @@ body {
 
 
 .wallet-adapter-dropdown .wallet-adapter-button {
-  @apply !cursor-pointer !font-bold !outline !outline-[#2ebac6]/1 hover:!outline-[#2ebac6] !text-[11px] !text-[#2ebac6] !bg-[#2ebac6]/15 !h-10 !px-2  !flex !justify-center !items-center !rounded-full;
+  @apply !cursor-pointer !font-bold !outline !outline-[#6d45ff]/1 hover:!outline-[#6d45ff] !text-[11px] !text-[#fff] !bg-[#6d45ff]/15 !h-10 !px-2  !flex !justify-center !items-center !rounded-full;
   font-family: 'InterGF', sans-serif;
   font-feature-settings: "cv11" 0;
 }
 
 .wallet-adapter-modal-wrapper{
-  @apply !bg-[#0b0e13];
+  @apply !bg-[#000000] border border-[#6d45ff] !shadow-[0_0_20px_-4px_rgba(109,69,255,0.5)];
 }
 
 .wallet-adapter-button-start-icon img{
@@ -116,7 +116,7 @@ body {
   width: var(--size);
   height: var(--size);
   filter: blur(calc(var(--size) / 4));
-  background-image: linear-gradient(rgba(182,80,158 , 0.2),#9f1239); /* Different color scheme */
+  background-image: linear-gradient(#a855f7,#22152e); /* Different color scheme */
   border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
   animation: rotate var(--speed) var(--easing) infinite;
   z-index: 0; /* Ensures the gradient remains in the background */
@@ -131,7 +131,7 @@ body {
   left:80%; /* Positioned towards the right */
   z-index: 0; /* Ensures the gradient remains in the background */
   
-  background-image: linear-gradient(#9f1239,rgba(182,80,158 , 0.2)); /* Different color scheme */
+  background-image: linear-gradient(#22152e,#a855f7); /* Different color scheme */
 }
 
 @media (max-width: 640px) {
@@ -188,4 +188,41 @@ input::-webkit-inner-spin-button {
 /* Firefox */
 input[type=number] {
   -moz-appearance: textfield;
+}
+
+video::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+video {
+  outline: none;
+}
+
+
+/* Force show the nprogress bar above everything */
+#nprogress {
+  pointer-events: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 3px !important;
+  z-index: 999999999 !important;
+  overflow: visible !important;
+}
+
+#nprogress .bar {
+  background: #00ff99 !important;
+  height: 3px !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  z-index: 999999999 !important;
 }
